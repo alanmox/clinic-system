@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../config/config.php';
+declare(strict_types=1);
 
 /**
  * DHANA YA ENCAPSULATION & SECURITY PRACTICE:

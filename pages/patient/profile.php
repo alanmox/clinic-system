@@ -1,8 +1,5 @@
 <?php
 require_once __DIR__ . '/../../config/config.php';
-require_once __DIR__ . '/../../classes/Auth.php';
-require_once __DIR__ . '/../../classes/Database.php';
-require_once __DIR__ . '/../../classes/Encryptor.php'; // Aliongezwa kwa ajili ya kufumbua data (Decryption)
 
 Auth::requirePatient();
 

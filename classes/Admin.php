@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/Person.php';
+declare(strict_types=1);
 
 /**
  * DHANA YA INHERITANCE (Kurithi):

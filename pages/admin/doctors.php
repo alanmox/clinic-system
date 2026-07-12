@@ -1,8 +1,5 @@
 <?php
 require_once __DIR__ . '/../../config/config.php';
-require_once __DIR__ . '/../../classes/Auth.php';
-require_once __DIR__ . '/../../classes/Admin.php';
-require_once __DIR__ . '/../../classes/Doctor.php';
 
 // Hakikisha kuwa mtumiaji ni Admin (Security Control)
 Auth::requireAdmin();

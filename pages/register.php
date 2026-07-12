@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../classes/Auth.php';
 
 if (!empty($_SESSION['logged_in'])) {
     header('Location: ' . APP_URL . '/index.php'); exit;

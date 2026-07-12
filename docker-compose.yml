@@ -1,0 +1,44 @@
+services:
+  app:
+    build: .
+    container_name: cliniccare-app
+    ports:
+      - "8080:80"
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_NAME: ClinicCare
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: clinic_db
+      DB_USER: clinic_user
+      DB_PASS: clinic_secret
+      ENCRYPTION_KEY: "${ENCRYPTION_KEY:-ChangeMeToA32CharLongKeyString!!}"
+      SESSION_TIMEOUT: 1800
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/var/www/html
+
+  db:
+    image: mysql:8.0
+    container_name: cliniccare-db
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root_secret
+      MYSQL_DATABASE: clinic_db
+      MYSQL_USER: clinic_user
+      MYSQL_PASSWORD: clinic_secret
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_data:

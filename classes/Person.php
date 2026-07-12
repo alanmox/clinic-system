@@ -1,6 +1,5 @@
 <?php
-require_once __DIR__ . '/Database.php';
-require_once __DIR__ . '/Encryptor.php';
+declare(strict_types=1);
 
 /**
  * DHANA YA ABSTRACTION (Utoaji Mkuu):
